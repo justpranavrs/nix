@@ -11,6 +11,7 @@
       
       ../../modules/boot
       ../../modules/nvidia.nix
+      ../../modules/swap.nix
     ];
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
@@ -53,6 +54,8 @@
     enable = true;
     pulse.enable = true;
   };
+
+  powerManagement.enable = true; # Support for suspend-to-RAM.
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;

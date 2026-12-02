@@ -2,22 +2,13 @@
 { lib, ... }: 
 let
   windowsBootPartition = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
-
-  colors = {
-    background = "ff222436";
-    foreground = "c8d3f5";
-    brightBackground = "ff27293f";
-    brightForeground = "c8d3f5";
-    palette = "1b1d2b;ff757f;c3e88d;ffc777;82aaff;c099ff;86e1fc;828bb8";
-    brightPalette = "444a73;ff8d99;c7fb6d;ffd8ab;9ab8ff;caabff;b2ebff;c8d3f5";
-  };
 in
 {
   boot = {
     tmp.cleanOnBoot = true;
     kernelParams = [
       "quiet"
-      "splash"
+      "splash" # plymouth
       "nvidia_drm.modeset=1" # Kernel manages display and graphic buffers
       "amd_pstate=active" # Hardware decides the CPU clock frequency
     ];
@@ -51,13 +42,13 @@ in
           
           graphicalTerminal = {
             enable = true;
-            inherit (colors) background;
-            inherit (colors) foreground;
-            inherit (colors) brightBackground;
-            inherit (colors) brightForeground;
-            inherit (colors) palette;
-            inherit (colors) brightPalette;
-
+            background = "ff222436";
+            foreground = "c8d3f5";
+            brightBackground = "ff27293f";
+            brightForeground = "c8d3f5";
+            palette = "1b1d2b;ff757f;c3e88d;ffc777;82aaff;c099ff;86e1fc;828bb8";
+            brightPalette = "444a73;ff8d99;c7fb6d;ffd8ab;9ab8ff;caabff;b2ebff;c8d3f5";
+            
             font = {
               scale = "2x2";
               spacing = 1;
@@ -68,7 +59,7 @@ in
           };
           
           interface = {
-            brandingColor = "2";
+            brandingColor = "00aaaa";
             helpColor = "82aaff";
             helpColorBright = "9ab8ff";
           };
