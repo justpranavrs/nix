@@ -1,22 +1,31 @@
 {
-  description = "justpranavrs NixOS configuration";
+  description = "justpranavrs NixOS Configuration";
+  
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
-  outputs = { self, nixpkgs, ... } : 
+  outputs = { self, nixpkgs, ... }: 
   let
-    hostname = "justprslegion";
-    system = "x86_64-linux";
+    # Creates a New Host.
+    mkHost = { hostname, system, hostModules ? [] }:
+      nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit hostname; };
+
+        modules = [
+          ./hosts/${hostname}/configuration.nix
+        ] ++ hostModules; # Additional modules
+      };
   in
   {
-    nixosConfigurations.justprslegion = nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = { inherit hostname; };
-
-      modules = [
-       ./configuration.nix
-      ];
+    # Declares all the NixOS Configurations.
+    nixosConfigurations = {
+      justprslegion = mkHost { 
+        hostname = "justprslegion";
+        system = "x86_64-linux";
+      };
     };
   };
 }
+

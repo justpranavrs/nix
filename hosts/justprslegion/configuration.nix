@@ -8,15 +8,13 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      
+      ../../modules/boot
+      ../../modules/nvidia.nix
     ];
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
   nixpkgs.config.allowUnfree = true;
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 10;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = hostname; # Define your hostname.
 
@@ -40,16 +38,6 @@
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
-
-  # NVIDIA
-  hardware.graphics.enable = true;
-  hardware.nvidia = {
-    nvidiaSettings = true;
-    open = true;
-    videoAcceleration = true;
-    modesetting.enable = true;
-  };
-  services.xserver.videoDrivers = [ "nvidia" ];
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
