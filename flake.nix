@@ -14,7 +14,7 @@
         specialArgs = { inherit hostname; };
 
         modules = [
-          ./hosts/${hostname}/configuration.nix
+          ./hosts/${hostname}
         ] ++ hostModules; # Additional modules
       };
   in

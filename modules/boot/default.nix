@@ -2,6 +2,16 @@
 { lib, ... }: 
 let
   windowsBootPartition = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
+
+  # Theme
+  themeColors = {
+    background = "08090d";
+    foreground = "f2efe8";
+    brightBackground = "30281d";
+    brightForeground = "fff8eb";
+    palette = "b7b5b0;ff806f;79d09e;efcb69;8bb4ed;d5a2e5;80d3da;f2efe8";
+    brightPalette = "cac7c1;ff9c8d;99ddb5;f6dc8b;aac9f3;e4bbed;a2e1e5;fffdf8";
+  };
 in
 {
   boot = {
@@ -40,15 +50,9 @@ in
           backdrop = null;
           wallpapers = [];
           
-          graphicalTerminal = {
+          graphicalTerminal = themeColors // {
             enable = true;
-            background = "ff222436";
-            foreground = "c8d3f5";
-            brightBackground = "ff27293f";
-            brightForeground = "c8d3f5";
-            palette = "1b1d2b;ff757f;c3e88d;ffc777;82aaff;c099ff;86e1fc;828bb8";
-            brightPalette = "444a73;ff8d99;c7fb6d;ffd8ab;9ab8ff;caabff;b2ebff;c8d3f5";
-            
+
             font = {
               scale = "2x2";
               spacing = 1;
@@ -59,7 +63,7 @@ in
           };
           
           interface = {
-            brandingColor = "00aaaa";
+            brandingColor = "f2efe8";
             helpColor = "82aaff";
             helpColorBright = "9ab8ff";
           };

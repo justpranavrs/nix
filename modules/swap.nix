@@ -1,6 +1,4 @@
 # Swap 
-{ ... }:
-
 {
   swapDevices = [{
     device = "/swap/swapfile"; # /swap is a btrfs subvolume

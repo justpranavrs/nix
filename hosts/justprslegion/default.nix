@@ -9,9 +9,14 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       
+      # Modules
       ../../modules/boot
       ../../modules/nvidia.nix
       ../../modules/swap.nix
+      ../../modules/fonts.nix
+
+      # Users
+      ../../users/justpranavrs.nix
     ];
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
@@ -59,42 +64,15 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Set the default user shell for all users.
-  users.defaultUserShell = pkgs.zsh;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.justpranavrs = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" ]; # Enable ‘sudo’ for the user.
-    shell = pkgs.zsh;
-    packages = with pkgs; [
-  #     tree
-    ];
-  };
-  
+ 
   # Modules
-  programs.nix-index.enableZshIntegration = true;
-  programs.firefox.enable = true;
-  programs.niri = {
-   enable = true;
-  };
   programs.zsh = {
     enable = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-    enableCompletion = true;
-    enableLsColors = true;
-
-    ohMyZsh = {
-      enable = true;
-      plugins = [ "git" "docker" "sudo"  ];
-    };
+    enableCompletion = false; # taken care by users.
   };
-  programs.starship.enable = true;
-  programs.zoxide = {
-    enable = true;
-    enableZshIntegration = true;
+  programs.nix-index.enableZshIntegration = true;
+  programs.niri = {
+   enable = true;
   };
 
   programs.neovim.enable = true;
@@ -114,8 +92,6 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     git
-    alacritty
-    fuzzel
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
   ];
