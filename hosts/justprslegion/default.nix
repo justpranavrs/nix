@@ -1,25 +1,32 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-{ config, lib, pkgs, hostname, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  hostname,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      
-      # Modules
-      ../../modules/boot
-      ../../modules/nvidia.nix
-      ../../modules/swap.nix
-      ../../modules/fonts.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
 
-      # Users
-      ../../users/justpranavrs.nix
-    ];
-  
-  nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
+    # Modules
+    ../../modules/boot
+    ../../modules/docker.nix
+    ../../modules/fonts.nix
+    # ../../modules/greet.nix
+    ../../modules/nvidia.nix
+    ../../modules/swap.nix
+
+    # Users
+    ../../users/justpranavrs.nix
+  ];
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
 
   networking.hostName = hostname; # Define your hostname.
@@ -64,29 +71,19 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
- 
+
   # Modules
   programs.zsh = {
     enable = true;
     enableCompletion = false; # taken care by users.
   };
-  programs.nix-index.enableZshIntegration = true;
+  programs.nix-index = {
+    enable = true;
+    enableZshIntegration = true;
+  };
   programs.niri = {
-   enable = true;
+    enable = true;
   };
-
-  programs.neovim.enable = true;
-  programs.neovim.configure = {
-    customRC = ''
-      lua << EOF
-      vim.opt.tabstop = 2
-      vim.opt.shiftwidth = 2
-      vim.opt.softtabstop = 2
-      vim.opt.expandtab = true
-      EOF
-    '';
-  };
-
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -104,8 +101,6 @@
   #   enableSSHSupport = true;
   # };
 
-  # List services that you want to enable:
-
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
@@ -115,29 +110,5 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
-
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
-  #
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
-  #
-  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
-  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
-  # to actually do that.
-  #
-  # This value being lower than the current NixOS release does NOT mean your system is
-  # out of date, out of support, or vulnerable.
-  #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-  # and migrated your data accordingly.
-  #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; # Did you read the comment?
-
+  system.stateVersion = "26.11"; # DO NOT EDIT THIS.
 }
-
