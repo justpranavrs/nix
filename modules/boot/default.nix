@@ -68,7 +68,7 @@ in
 
         extraConfig = ''
           term_font: boot():/limine/font.bin
-          term_font_size: 8x16
+          term_font_size: 8x14
         '';
 
         extraEntries = ''

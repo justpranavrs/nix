@@ -16,13 +16,16 @@
       github-cli
       lazygit
 
+      # Docker
+      lazydocker
+      dockerfmt # formatter for docker
+
       # Utilities
       gcc
       glib
-      lazydocker
       firefox # browser
       yazi # file manager
-      fuzzel
+      fuzzel # app launcher
       stow # symlink manager
       gnumake # make tools
       fastfetch # about system
@@ -60,16 +63,14 @@
       stylua # lua formatter
 
       python3 # python
-      ruff # formatter for python
+      ruff # linter and formatter for python
       pyright # python language server
 
       cargo # rust package manager
       clippy # rust linter
-      rustc # rust compilter
+      rustc # rust compiler
       rust-analyzer # rust language server
       rustfmt # rust formatter
-
-      dockerfmt # formatter for docker
 
       typescript # typescript
       nodejs # node and npm
