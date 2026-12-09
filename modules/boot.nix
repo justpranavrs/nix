@@ -1,17 +1,18 @@
 # Boot Loader
 { lib, ... }:
 let
+  # PARTUUID of this system's windows boot partition.
   windowsBootPartition = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
 
   # Theme
-  themeColors = import ../theme.nix;
+  theme = import ./theme.nix;
 in
 {
   boot = {
     tmp = {
-      cleanOnBoot = true;
-      useTmpfs = true;
-      tmpfsSize = "40%";
+      cleanOnBoot = true; # clean /tmp on boot.
+      useTmpfs = true; # mounts /tmp on RAM.
+      tmpfsSize = "40%"; # can take upto 40% of RAM.
     };
     kernelParams = [
       "quiet"
@@ -25,7 +26,7 @@ in
     plymouth.enable = true;
 
     loader = {
-      timeout = lib.mkDefault 15;
+      timeout = lib.mkDefault 15; # timeout before bootloader chooses the default partition.
       grub.enable = false; # Disable GRUB because default is !config.boot.isContainer
 
       # EFI
@@ -40,14 +41,15 @@ in
         enableEditor = true;
         maxGenerations = lib.mkDefault 16;
         additionalFiles = {
-          "limine/font.bin" = ./font.F14; # Font: PHXEGA8
+          "limine/font.bin" = ../assets/font.F14; # Font: PHXEGA8
         };
 
+        # styling of the bootloader.
         style = {
           backdrop = null;
           wallpapers = [ ];
 
-          graphicalTerminal = themeColors // {
+          graphicalTerminal = theme.colors // {
             enable = true;
 
             font = {
@@ -69,7 +71,7 @@ in
         extraConfig = ''
           term_font: boot():/limine/font.bin
           term_font_size: 8x14
-        '';
+        ''; # extra configuration not natively supported by Nix.
 
         extraEntries = ''
           /Windows 11

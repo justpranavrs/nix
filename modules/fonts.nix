@@ -3,9 +3,9 @@
 
 {
   fonts = {
-    fontconfig.enable = true;
+    fontconfig.enable = true; # helps programs find fonts.
     packages = with pkgs; [
-      nerd-fonts.annotationmono
+      nerd-fonts.annotationmono # AnnotationM Nerd Font Mono
     ];
   };
 }

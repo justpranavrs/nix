@@ -5,9 +5,10 @@
   users.users.justpranavrs = {
     isNormalUser = true;
     extraGroups = [
-      "wheel"
-      "networkmanager"
-      "docker"
+      "wheel" # sudo access
+      "networkmanager" # view, modify and control networks
+      "docker" # access to docker daemon
+      "audio" # for realtime scheduling
     ];
     shell = pkgs.zsh; # default shell set to zsh
     packages = with pkgs; [
@@ -23,11 +24,12 @@
       # Utilities
       gcc
       glib
+      gnumake # make tools
+
       firefox # browser
       yazi # file manager
       fuzzel # app launcher
       stow # symlink manager
-      gnumake # make tools
       fastfetch # about system
 
       # clipboard
@@ -46,7 +48,8 @@
       btop # monitor of resources
       moor # pager
 
-      ghostty # terminal emulator
+      # Terminal
+      kitty # terminal emulator
 
       # Editor
       vim

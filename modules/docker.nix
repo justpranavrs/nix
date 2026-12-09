@@ -8,7 +8,7 @@
     storageDriver = "btrfs";
   };
 
-  # Add docker-compose
+  # add docker-compose as a system-wide package.
   environment.systemPackages = with pkgs; [
     docker-compose
   ];
