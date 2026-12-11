@@ -32,6 +32,8 @@
       stow # symlink manager
       fastfetch # about system
 
+      quickshell # a toolkit for desktop utilities
+
       # clipboard
       wl-clipboard
       cliphist
@@ -80,6 +82,9 @@
       pnpm # pnpm
       prettierd # code formatter in daemon
       eslint_d # code linter in daemon
+
+      qt6.qtdeclarative # provides formatter and linter for qml
+      qt6.qtlanguageserver # language server for qml
 
       nixfmt # formatter for nix
       taplo # toml formatter in rust

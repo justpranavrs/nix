@@ -2,7 +2,6 @@
 { pkgs, ... }:
 
 {
-
   # Niri, wayland compositor
   programs.niri = {
     enable = true;
