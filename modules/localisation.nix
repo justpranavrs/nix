@@ -1,7 +1,9 @@
 # Localisation
+{ lib, ... }:
+
 {
   # Set your time zone.
-  time.timeZone = "Asia/Kolkata";
+  time.timeZone = lib.mkDefault "Asia/Kolkata";
 
   # Select internationalisation properties.
   i18n = {

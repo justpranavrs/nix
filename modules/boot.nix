@@ -1,12 +1,6 @@
 # Boot Loader
-{ lib, ... }:
-let
-  # PARTUUID of this system's windows boot partition.
-  windowsBootPartition = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
+{ lib, settings, ... }:
 
-  # Theme
-  theme = import ./theme.nix;
-in
 {
   boot = {
     tmp = {
@@ -49,7 +43,7 @@ in
           backdrop = null;
           wallpapers = [ ];
 
-          graphicalTerminal = theme.colors // {
+          graphicalTerminal = settings.theme.colors // {
             enable = true;
 
             font = {
@@ -77,7 +71,7 @@ in
           /Windows 11
             comment: Windows 11 Boot Manager
             protocol: efi
-            path: guid(${windowsBootPartition}):/EFI/Microsoft/Boot/bootmgfw.efi
+            path: guid(${settings.boot.windowsBootPartitionUUID}):/EFI/Microsoft/Boot/bootmgfw.efi
         ''; # Windows
       };
     };
