@@ -40,6 +40,13 @@
               windowsBootPartitionUUID = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
             };
 
+            # Retrieve the bus ids using "lshw"
+            nvidia = {
+              nvidiaBusId = "PCI:1:0:0";
+              amdgpuBusId = "PCI:100:0:0";
+            };
+
+            # swap is used in disk space when RAM is running low
             swap = {
               filename = "/swap/swapfile"; # destination of the swapfile.
               fileOffset = "2893056"; # file offset in my current system.

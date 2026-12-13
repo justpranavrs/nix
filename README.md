@@ -6,11 +6,11 @@ NixOS Configuration
 
 ### justprslegion (Legion 5 15AHP10)
 
-**CPU**: AMD Ryzen 7 260
-**iGPU**: AMD Radeon 780M Graphics
-**dGPU**: NVIDIA GeForce RTX 5060 Max-Q
-**OS**: NixOS 26.11 (Zokor)
-**Filesystem**: Btrfs with `LUKS` encryption
+- **CPU**: AMD Ryzen 7 260
+- **iGPU**: AMD Radeon 780M Graphics
+- **dGPU**: NVIDIA GeForce RTX 5060 Max-Q
+- **OS**: NixOS 26.11 (Zokor)
+- **Filesystem**: Btrfs with `LUKS` encryption
 
 - This host allows proprietary software by setting unfree in `nixpkgs`. It has basic system environment packages being `git`, `vim` and `wget`.
 - It enables two experimental features: `nix-command` and `flakes`.
@@ -33,16 +33,24 @@ NixOS Configuration
 ### audio
 
 - `Pipewire` with `ALSA` support and `PulseAudio` backward compatibility.
+  - Pipewire works like a graph where it has a list of `nodes` with `links` which enables to connect different sessions managed by `wireplumber`. A `sink` is an output, for example speakers whereas `source` is an input device like microphone. A `stream` is also a node, which is like a video playing on an application or a audio playing in another application each produces its own stream.
+  - ALSA is a kernel level architecture which manages a ring buffer and talks to the sound card directly. Pipewire talks to ALSA rather than to the sound card directly. Without Pipewire, every app should directly talk to ALSA, which would mean mixing and managing audio across multiple apps have to be managed by the app and all apps have to talk at the same rate.
 - `rtkit` is enabled for `Realtime Scheduling` which enables priority for user processes.
 - `Wireplumber` is used to manage sessions with Pipewire which allows per-application routing and persistent audio states and `playerctl` is used for controlling media libraries that implement `MPRIS`. `MPRIS` is a DBus interface which supports basic control over playback of media players.
 - `wiremix` for TUI
+
+### bluetooth
+
+- Enables `Bluetooth` which operates on `bluez` with `experimental` features on which brings in support for the new Bluetooth `LE Audio`.
+- Includes `bluetui` a TUI manager for `Bluetooth` which speaks to `bluetoothd` directly. Alternatively `bluetoothctl` can be used, which is a native CLI optionto manage bluetooth.
+- `mpris-proxy` allows to control playback from bluetooth devices. A systemd service is initiated on the user account which is enabled after `network` and `sound` services are started and starts running automatically when user session starts.
 
 ### boot
 
 - `Limine` bootloader is used and styled. An Extra windows entry is added to boot into `Windows 11` from the Limine bootloader.
 - It holds upto 16 maximum generations before it discards the older ones and it enables editor, from which a limine entry can be edited if a mistake has been made in the entry. It is reccommended to have it enabled during debugging.
 - `Plymouth` is added to give a splash screen and a cleaner UI during boot.
-- `\tmp` is mounted on RAM with a given maximum space (40% as default) and is cleared on boot.
+- `/tmp` is mounted on RAM with a given maximum space (40% as default) and is cleared on boot.
 - Kernel parameters are set here on boot. `nvidia_drm.modeset=1` enables modesetting by NVIDIA dGPU. `amd_pstate=active` allows hardware to decide the CPU cycle rate. `splash` is for plymouth and `quiet` does not bundle the boot with logs.
 
 ### console

@@ -3,6 +3,7 @@
   config,
   pkgs,
   lib,
+  settings,
   ...
 }:
 
@@ -27,8 +28,8 @@
     # offload mode would mean lightweight tasks would be handled by AMD iGPU
     # whereas nvidia would handle the heavy tasks using "nvidia-offload".
     prime = {
-      nvidiaBusId = "PCI:1:0:0";
-      amdgpuBusId = "PCI:100:0:0";
+      nvidiaBusId = settings.nvidia.nvidiaBusId;
+      amdgpuBusId = settings.nvidia.amdgpuBusId;
 
       offload = {
         enable = true;

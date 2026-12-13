@@ -12,6 +12,7 @@
 
     # Modules
     ../../modules/audio.nix
+    ../../modules/bluetooth.nix
     ../../modules/boot.nix
     ../../modules/console.nix
     ../../modules/display.nix

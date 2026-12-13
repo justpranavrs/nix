@@ -2,9 +2,8 @@
 { pkgs, lib, ... }:
 
 {
-  # Enable docker and set storage driver to btrfs
   virtualisation.docker = {
-    enable = true;
+    enable = true; # Enable docker
     storageDriver = "overlay2"; # uses linux kernel's overlayfs
     liveRestore = lib.mkDefault true; # container is still up when dockerd is down.
     # containerd-shim handles containers so dockerd is not required. But it cannot be accessed by docker.
