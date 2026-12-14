@@ -7,7 +7,7 @@
     # whether to mount /tmp on RAM
     tmpfs = {
       enable = true;
-      size = 40; # /tmp can take upto 40% of RAM.
+      size = "40%"; # /tmp can take upto 40% of RAM.
     };
   };
 
