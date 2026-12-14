@@ -5,8 +5,8 @@
   boot = {
     tmp = {
       cleanOnBoot = true; # clean /tmp on boot.
-      useTmpfs = true; # mounts /tmp on RAM.
-      tmpfsSize = "40%"; # can take upto 40% of RAM.
+      useTmpfs = settings.boot.tmpfs.enable; # mounts /tmp on RAM.
+      tmpfsSize = settings.boot.tmpfs.size; # size of /tmp on RAM
     };
     kernelParams = [
       "quiet"
@@ -32,7 +32,7 @@
       # Limine
       limine = {
         enable = true;
-        enableEditor = true;
+        enableEditor = lib.mkDefault true;
         maxGenerations = lib.mkDefault 16;
         additionalFiles = {
           "limine/font.bin" = ../assets/font.F14; # Font: PHXEGA8
@@ -43,17 +43,20 @@
           backdrop = null;
           wallpapers = [ ];
 
-          graphicalTerminal = settings.theme.colors // {
-            enable = true;
+          graphicalTerminal = lib.mkMerge [
+            settings.theme.colors
+            {
+              enable = true;
 
-            font = {
-              scale = "2x2";
-              spacing = 1;
-            };
+              font = {
+                scale = "2x2";
+                spacing = 1;
+              };
 
-            margin = 0;
-            marginGradient = 0;
-          };
+              margin = 0;
+              marginGradient = 0;
+            }
+          ];
 
           interface = {
             brandingColor = "f2efe8";

@@ -30,6 +30,13 @@ in
       };
     };
     # DHCP is enabled by default.
+
+    # nftables is the newer packet filtering and firewall backend, which combines iptables, ip6tables, arptables, ebtables.
+    # It has cleaner rules and better at scale. But it brings in problems with apps that use iptables, because this NixOS option,
+    # disables iptables completely.
+    nftables.enable = lib.mkDefault true;
+
+    # networking.firewall is enabled on nixos by default and the backend is automatically set by NixOS to 'nftables'.
   };
 
   # systemd-resolved

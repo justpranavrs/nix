@@ -19,7 +19,7 @@
   };
 
   # Hibernation
-  boot.resumeDevice = "/dev/mapper/crypted"; # crypted is the btrfs filesystem after decryption.
+  boot.resumeDevice = settings.swap.resumeDevice;
   boot.kernelParams = [ "resume_offset=${settings.swap.fileOffset}" ];
 
   powerManagement.enable = lib.mkDefault true; # support for suspend-to-RAM.

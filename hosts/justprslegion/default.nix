@@ -14,15 +14,12 @@
     ../../modules/audio.nix
     ../../modules/bluetooth.nix
     ../../modules/boot.nix
-    ../../modules/console.nix
-    ../../modules/display.nix
+    ../../modules/desktop.nix
     ../../modules/docker.nix
-    ../../modules/fonts.nix
-    ../../modules/localisation.nix
+    ../../modules/locale.nix
     ../../modules/network.nix
     ../../modules/nvidia.nix
     ../../modules/swap.nix
-    ../../modules/xkb.nix
   ];
 
   nix.settings.experimental-features = [

@@ -1,5 +1,5 @@
 # Bluetooth
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   # Enable bluetooth
@@ -9,7 +9,7 @@
     settings = {
       General = {
         # enables DBus experimental interfaces.
-        Experimental = true; # shows battery charges of connected devices on older supported adapters and enables Bluetooth LE audio.
+        Experimental = lib.mkDefault true; # shows battery charges of connected devices on older supported adapters and enables Bluetooth LE audio.
       };
     };
   };

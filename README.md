@@ -42,7 +42,7 @@ NixOS Configuration
 ### bluetooth
 
 - Enables `Bluetooth` which operates on `bluez` with `experimental` features on which brings in support for the new Bluetooth `LE Audio`.
-- Includes `bluetui` a TUI manager for `Bluetooth` which speaks to `bluetoothd` directly. Alternatively `bluetoothctl` can be used, which is a native CLI optionto manage bluetooth.
+- Includes `bluetui` a TUI manager for `Bluetooth` which speaks to `bluetoothd` directly. Alternatively `bluetoothctl` can be used, which is a native CLI option to manage bluetooth.
 - `mpris-proxy` allows to control playback from bluetooth devices. A systemd service is initiated on the user account which is enabled after `network` and `sound` services are started and starts running automatically when user session starts.
 
 ### boot
@@ -53,14 +53,13 @@ NixOS Configuration
 - `/tmp` is mounted on RAM with a given maximum space (40% as default) and is cleared on boot.
 - Kernel parameters are set here on boot. `nvidia_drm.modeset=1` enables modesetting by NVIDIA dGPU. `amd_pstate=active` allows hardware to decide the CPU cycle rate. `splash` is for plymouth and `quiet` does not bundle the boot with logs.
 
-### console
-
-- It is the `TTY` session which uses the XKB config from the `xkb` module and assigns a bitmap font in the TTY. Consoles can not support Nerd fonts or glyphs.
-
-### display
+### desktop
 
 - Enables `Niri`, which is a scrolling wayland compositor.
 - `brightnessctl` is added which allows to read and control system display brightness.
+- Enables `fontconfig` which allows user programs to list and access fonts.
+- Adds `AnnotationM Nerd Font Mono` system-wide.
+- The `TTY` session which uses the XKB config from the `xkb` module and assigns a bitmap font in the TTY. Consoles can not support Nerd fonts or glyphs.
 
 ### docker
 
@@ -69,16 +68,19 @@ NixOS Configuration
 - Auto pruning is set up which prunes images not used by container older than 7 days on a timer run by `systemd` weekly.
 - Build Cache's Garbage Collection is set with a default allocated space of `5GB`. It has been allocated a maximum of `512MB` for local build cache and `30GB` for all build cache for a duration of 30 days.
 - CDI (Container Device Interface) is enabled which allows the usage of GPUs or other devices with Docker.
+- If `nftables` is enabled in the [network](modules/network.nix) module, then set firewall backend for docker to `nftables` becaues `iptables` is disabled when enabling it in NixOS. Also adds `nftables` to `$PATH` which docker can recognize.
 
-### fonts
+### locale
 
-- Enables `fontconfig` which allows user programs to list and access fonts.
-- Adds `AnnotationM Nerd Font Mono` system-wide.
+- Sets up timezone as `Asia/Kolkata` and sets i18n settings for default language to be `en_IN` with `LC_MESSAGES` set as `en_US` because of preference. en_US uses `color, honor` whereas en_IN uses `colour, honour`.
+- The default keyboard layout. `XKB` allows you to modify your keyboard layouts, even from completely different keyboard layouts other than `QWERTY` like `Dvorak`, `Colemak` and `3l`. But here, English(India) is enabled which activates the third level key on Right Alt and has the ₹, natively on (AltGr+4)
+  `NOTE: AltGr is just Right Alt. It can be used to add more symbols and typography natively in keyboard as third level. Examples can be found in the dotfiles repository.`
 
 ### network
 
 - NetworkManager is enabled which uses `systemd-resolved` for DNS processing mode instead of its default built-in. The default option operates on a flat list with priority given to the first server, and does not have caching. `systemd-resolved` is a separate process and it handles DNS processing better.
 - NetworkManager assigns a stable MAC address for each WiFi Network. The MAC address for a WiFi network wouldn't change, but different networks will be given a different MAC address, furthermore during scanning, it always gives a random MAC address. WiFi Powersave is also enabled which reduces bandwidth, it enables the networkmanager to sleep longer and have longer durations of inactivity, but saving battery power.
+- Add `nftables` support rather than the default `iptables`, because it is a newer version and combines `iptables`, `ip6tables`, `arptables`, `ebtables`.
 - `systemd-resolved` has support for `DNSSEC` and `DNSOverTLS`. DNSSEC uses cryptographic signed DNS records which adds trust to the record further, but it is intentionally not set to strict because of old university networks. DNSOverTLS allows encrypted DNS requests, and is also left releaxed for the same reason stated above.
 - `FallbackDNS` has been set to `Cloudflare` and `Google`, which is preferred last after `DHCP`. `DHCP` is dynamic which asks the router for the DNS servers that it prefers. Here router is usually the DHCP server, but they can be separate as well. Just `DNS` option in `resolved.conf` gives parallel requests to both global nameservers and DHCP preferred servers, which is not ideal and setting global nameservers without either, prefers the global servers.
 
@@ -102,11 +104,3 @@ NixOS Configuration
 - The swapfile offset is found, which is required for hibernation (using the `filefrag` command).
 - Power management is enabled for `Suspend-to-RAM`. It is different from hibernation as the system is still on and consumes power whereas in hibernation, the system is turned completely off.
 - `Zswap` is enabled which is used to give the illusion of having more RAM, as older unused pages are compressed with zstd and kept in RAM. It is triggered after a certain limit (90% as default), and can compress and occupy upto a certain limit (30% as default). The difference between `Zram` and `Zswap` is, Zram puts the newer pages onto the disk, keeping older pages compressed in memory, where Zswap follows the heirarchy and keeps the newer pages on disk compressed and older pages on the disk.
-
-### xkb
-
-- The default keyboard layout. `XKB` allows you to modify your keyboard layouts, even from completely different keyboard layouts other than `QWERTY` like `Dvorak`, `Colemak` and `3l`. But here, English(India) is enabled which activates the third level key on Right Alt and has the ₹, natively on (AltGr+4)
-
-```
-NOTE: AltGr is just Right Alt. It can be used to add more symbols and typography natively in keyboard as third level. Examples can be found in the dotfiles repository.
-```

@@ -21,7 +21,7 @@
     # power management through systemd
     powerManagement = {
       enable = lib.mkDefault true;
-      finegrained = lib.mkDefault true; # power management of PRIME offload
+      finegrained = lib.mkDefault true; # experimental power management of PRIME offload
     };
 
     # PRIME: hybrid graphics
