@@ -11,8 +11,8 @@
   ];
 
   # zswap allows the RAM to be used as swap memory by compression with zstd.
-  # Default threshold is 90% of RAM and maximum allocated swap memory in RAM is 30% with compression.
-  # It differs from zram, which keeps its older pages in memory and newer pages in disk allocated swap.
+  # Default threshold is 90% of Pool size and maximum allocated swap memory (pool size) in RAM is 30% with compression.
+  # It keeps its newer pages in memory by swapping the older compressed pages to the disk allocated swap.
   boot.zswap = {
     enable = lib.mkDefault true;
     maxPoolPercent = lib.mkDefault 30;

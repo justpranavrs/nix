@@ -14,7 +14,7 @@
     };
   };
 
-  # Configure keymap in X11
+  # Keyboard
   services.xserver.xkb = {
     # English(India)
     layout = "in"; # India

@@ -48,7 +48,7 @@ NixOS Configuration
 ### boot
 
 - `Limine` bootloader is used and styled. An Extra windows entry is added to boot into `Windows 11` from the Limine bootloader.
-- It holds upto 16 maximum generations before it discards the older ones and it enables editor, from which a limine entry can be edited if a mistake has been made in the entry. It is reccommended to have it enabled during debugging.
+- It holds upto 16 maximum generations before it discards the older ones and it enables editor, from which a limine entry can be edited if a mistake has been made in the entry. It is recommended to have it enabled during debugging.
 - `Plymouth` is added to give a splash screen and a cleaner UI during boot.
 - `/tmp` is mounted on RAM with a given maximum space (40% as default) and is cleared on boot.
 - Kernel parameters are set here on boot. `nvidia_drm.modeset=1` enables modesetting by NVIDIA dGPU. `amd_pstate=active` allows hardware to decide the CPU cycle rate. `splash` is for plymouth and `quiet` does not bundle the boot with logs.
@@ -81,7 +81,7 @@ NixOS Configuration
 - NetworkManager is enabled which uses `systemd-resolved` for DNS processing mode instead of its default built-in. The default option operates on a flat list with priority given to the first server, and does not have caching. `systemd-resolved` is a separate process and it handles DNS processing better.
 - NetworkManager assigns a stable MAC address for each WiFi Network. The MAC address for a WiFi network wouldn't change, but different networks will be given a different MAC address, furthermore during scanning, it always gives a random MAC address. WiFi Powersave is also enabled which reduces bandwidth, it enables the networkmanager to sleep longer and have longer durations of inactivity, but saving battery power.
 - Add `nftables` support rather than the default `iptables`, because it is a newer version and combines `iptables`, `ip6tables`, `arptables`, `ebtables`.
-- `systemd-resolved` has support for `DNSSEC` and `DNSOverTLS`. DNSSEC uses cryptographic signed DNS records which adds trust to the record further, but it is intentionally not set to strict because of old university networks. DNSOverTLS allows encrypted DNS requests, and is also left releaxed for the same reason stated above.
+- `systemd-resolved` has support for `DNSSEC` and `DNSOverTLS`. DNSSEC uses cryptographic signed DNS records which adds trust to the record further, but it is intentionally not set to strict because of old university networks. DNSOverTLS allows encrypted DNS requests, and is also left relaxed for the same reason stated above.
 - `FallbackDNS` has been set to `Cloudflare` and `Google`, which is preferred last after `DHCP`. `DHCP` is dynamic which asks the router for the DNS servers that it prefers. Here router is usually the DHCP server, but they can be separate as well. Just `DNS` option in `resolved.conf` gives parallel requests to both global nameservers and DHCP preferred servers, which is not ideal and setting global nameservers without either, prefers the global servers.
 
 ### nvidia
@@ -103,4 +103,4 @@ NixOS Configuration
 - This module allocates some space for the swapfile and the discard policy "once", clears the whole swap area on boot and doesn't discard it while the host is running.
 - The swapfile offset is found, which is required for hibernation (using the `filefrag` command).
 - Power management is enabled for `Suspend-to-RAM`. It is different from hibernation as the system is still on and consumes power whereas in hibernation, the system is turned completely off.
-- `Zswap` is enabled which is used to give the illusion of having more RAM, as older unused pages are compressed with zstd and kept in RAM. It is triggered after a certain limit (90% as default), and can compress and occupy upto a certain limit (30% as default). The difference between `Zram` and `Zswap` is, Zram puts the newer pages onto the disk, keeping older pages compressed in memory, where Zswap follows the heirarchy and keeps the newer pages on disk compressed and older pages on the disk.
+- `Zswap` is enabled which is used to give the illusion of having more RAM, as older unused pages are compressed with zstd and kept in RAM. The Pool starts filling up once the Kernel decides to swap pages. Once the pool becomes full, until the pool reaches the threshold (90% as default) of capacity by draining its older pages, it starts accepting pages again. The difference between `Zram` and `Zswap` is, Zram puts the newer pages onto the disk if a swap device is connected to the RAM, keeping older pages compressed in memory, where Zswap follows the hierarchy and keeps the newer pages on disk compressed and older pages on the disk.

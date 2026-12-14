@@ -22,10 +22,26 @@
     ../../modules/swap.nix
   ];
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ]; # allow the usage of flakes.
+  nix = {
+    # nix-collect-garbage
+    gc = {
+      automatic = true; # runs the garbage collector automatically.
+      dates = "weekly"; # how often the garbage collection is performed.
+    };
+
+    # deduplicates identical files in nix-store which reduces disk usage.
+    optimise = {
+      # uses a systemd timer to run it automatically every week
+      automatic = true;
+      dates = "weekly";
+    };
+
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ]; # allow the usage of flakes.
+  };
+
   nixpkgs.config.allowUnfree = true; # allow installation of proprietary software.
   programs.nix-index = {
     enable = true;
