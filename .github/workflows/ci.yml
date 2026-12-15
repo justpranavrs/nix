@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false # remove the token after repository is cloned
 
       # installs nix
-      - uses: cachix/install-nix@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
         name: install nix
         with:
           install_url: https://nixos.org/nix/install
