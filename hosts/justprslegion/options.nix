@@ -14,12 +14,15 @@
     filename = "/swap/swapfile"; # destination of the swapfile.
     fileOffset = 2893056; # file offset in my current system.
     fileSize = 20 * 1024; # 20 GiB
-    resumeDevice = "/dev/mapper/crypted"; # crypted is the btrfs filesystem after decryption.
+    resumeDevice = "/dev/mapper/${config.storage.luksDevice}"; # the resume device for swap where file offset is taken
   };
 
-  storage.tmpfs = {
-    enable = true; # whether to mount /tmp on RAM
-    size = "40%"; # /tmp can take upto 40% of RAM.
+  storage = {
+    luksDevice = "crypted"; # crypted is the btrfs filesystem after decryption.
+    tmpfs = {
+      enable = true; # whether to mount /tmp on RAM
+      size = "40%"; # /tmp can take upto 40% of RAM.
+    };
   };
 
   theme = {

@@ -1,6 +1,10 @@
 # nix
 
-NixOS Configuration
+:snowflake: NixOS Configuration :snowflake:
+
+<a href="https://nixos.org/">
+    <img src="https://img.shields.io/badge/NixOS-26.11-ffca72.svg?style=for-the-badge&logo=nixos&logoColor=ffca72&labelColor=08090d" alt="NixOS 26.11">
+</a>
 
 ## Hosts
 
@@ -14,10 +18,14 @@ NixOS Configuration
 
 - This host allows proprietary software by setting unfree in `nixpkgs`. It has basic system environment packages being `git`, `vim` and `wget`.
 - It enables two experimental features: `nix-command` and `flakes`.
+- This host's NixOS initial version was `26.11 (Zokor)`
+
+#### Storage
+
 - It has six btrfs subvolumes each with compression enabled with algorithm zstd at level 3. It also has `noatime` enabled which only modifies file's metadata at writes and not reads. Btrfs can only have one compression algorithm enabled for its entire filesystem, so a different subvolume cannot have a different algorithm or a different level of compression with zstd.
 - Btrfs stores its subvolumes in its filesystem metadata, but the options are not stored persistent in the disk. So the options have to be declared in [`configuration.nix`](hosts/justprslegion/default.nix) rather than [`hardware-configuration.nix`](hosts/justprslegion/hardware-configuration.nix) because nix doesn't recognize `compression` and `noatime` options.
-- `fsck` is enabled by default and it examines and verifies filesystem's structure. Btrfs has `scrub` which reads every block and verifies its checksum.
-- This host's NixOS initial version was `26.11 (Zokor)`
+- `fsck` is enabled by default and it examines and verifies filesystem's structure. Btrfs has `scrub` which reads every block and verifies its checksum. It is enabled monthly.
+- `TRIM` is a feature on SSD that helps discard unused blocks which improves write amplification and can prolong SSD lifetime. So `fstrim`, a service which sends discard requests `weekly` is enabled. But since `LUKS` encryption is enabled, the `--allow-discard` flag is enabled for the device so that fstrim's requests are not blocked by `dm-crypt`, the kernel module responsible for encryption. This cannot be enabled if the setup includes `dm-crypt` stacked with `dm-integrity`.
 
 ## Users
 
@@ -34,7 +42,7 @@ NixOS Configuration
 
 - `Pipewire` with `ALSA` support and `PulseAudio` backward compatibility.
   - Pipewire works like a graph where it has a list of `nodes` with `links` which enables to connect different sessions managed by `wireplumber`. A `sink` is an output, for example speakers whereas `source` is an input device like microphone. A `stream` is also a node, which is like a video playing on an application or a audio playing in another application each produces its own stream.
-  - ALSA is a kernel level architecture which manages a ring buffer and talks to the sound card directly. Pipewire talks to ALSA rather than to the sound card directly. Without Pipewire, every app should directly talk to ALSA, which would mean mixing and managing audio across multiple apps have to be managed by the app and all apps have to talk at the same rate.
+  - ALSA is a kernel level architecture which manages a ring buffer and talks to the sound card directly. Pipewire talks to ALSA rather than to the sound card directly. Without Pipewire or any userspace programs, every app should directly talk to ALSA, which would mean mixing and managing audio across multiple apps have to be managed by the app and all apps have to talk at the same rate.
 - `rtkit` is enabled for `Realtime Scheduling` which enables priority for user processes.
 - `Wireplumber` is used to manage sessions with Pipewire which allows per-application routing and persistent audio states and `playerctl` is used for controlling media libraries that implement `MPRIS`. `MPRIS` is a DBus interface which supports basic control over playback of media players.
 - `wiremix` for TUI

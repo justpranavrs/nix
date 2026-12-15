@@ -2,7 +2,7 @@
 { pkgs, ... }:
 
 {
-  users.users.justpranavrs = {
+  users.users."justpranavrs" = {
     isNormalUser = true;
     extraGroups = [
       "wheel" # sudo access
