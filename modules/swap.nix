@@ -1,11 +1,11 @@
 # Swap
-{ lib, settings, ... }:
+{ config, lib, ... }:
 
 {
   swapDevices = [
     {
-      device = settings.swap.filename or "/swap/swapfile"; # /swap is a btrfs subvolume
-      size = settings.swap.fileSize;
+      device = config.swapfile.filename; # /swap is a btrfs subvolume
+      size = config.swapfile.fileSize;
       discardPolicy = "once"; # SWAP_FLAG_DISCARD_ONCE
     }
   ];
@@ -19,8 +19,8 @@
   };
 
   # Hibernation
-  boot.resumeDevice = settings.swap.resumeDevice;
-  boot.kernelParams = [ "resume_offset=${settings.swap.fileOffset}" ];
+  boot.resumeDevice = config.swapfile.resumeDevice;
+  boot.kernelParams = [ "resume_offset=${toString config.swapfile.fileOffset}" ];
 
   powerManagement.enable = lib.mkDefault true; # support for suspend-to-RAM.
 }

@@ -1,12 +1,12 @@
 # Boot Loader
-{ lib, settings, ... }:
+{ config, lib, ... }:
 
 {
   boot = {
     tmp = {
       cleanOnBoot = true; # clean /tmp on boot.
-      useTmpfs = settings.boot.tmpfs.enable; # mounts /tmp on RAM.
-      tmpfsSize = settings.boot.tmpfs.size; # size of /tmp on RAM
+      useTmpfs = config.storage.tmpfs.enable; # mounts /tmp on RAM.
+      tmpfsSize = config.storage.tmpfs.size; # size of /tmp on RAM
     };
     kernelParams = [
       "quiet"
@@ -44,7 +44,7 @@
           wallpapers = [ ];
 
           graphicalTerminal = lib.mkMerge [
-            settings.theme.colors
+            config.theme.colors
             {
               enable = true;
 
@@ -74,7 +74,7 @@
           /Windows 11
             comment: Windows 11 Boot Manager
             protocol: efi
-            path: guid(${settings.boot.windowsBootPartitionUUID}):/EFI/Microsoft/Boot/bootmgfw.efi
+            path: guid(${config.boot.windowsBootPartitionUUID}):/EFI/Microsoft/Boot/bootmgfw.efi
         ''; # Windows
       };
     };

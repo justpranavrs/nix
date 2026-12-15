@@ -19,16 +19,19 @@
           inherit system;
           specialArgs = {
             inherit hostname;
-            settings = import ./hosts/${hostname}/settings.nix;
           };
 
           modules = [
+            ./options # options for the host
             ./hosts/${hostname}
           ]
           ++ hostModules;
         };
     in
     {
+      # Formatter output for the Nix code.
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
       # Declares all the NixOS Configurations.
       nixosConfigurations = {
         justprslegion = mkHost {

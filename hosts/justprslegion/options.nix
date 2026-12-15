@@ -1,15 +1,7 @@
 # Settings
 {
-  boot = {
-    # PARTUUID of this system's windows boot partition.
-    windowsBootPartitionUUID = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
-
-    # whether to mount /tmp on RAM
-    tmpfs = {
-      enable = true;
-      size = "40%"; # /tmp can take upto 40% of RAM.
-    };
-  };
+  # PARTUUID of this system's windows boot partition.
+  boot.windowsBootPartitionUUID = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
 
   # Retrieve the bus ids using "lshw"
   nvidia = {
@@ -18,16 +10,21 @@
   };
 
   # swap is used in disk space when RAM is running low
-  swap = {
+  swapfile = {
     filename = "/swap/swapfile"; # destination of the swapfile.
-    fileOffset = "2893056"; # file offset in my current system.
+    fileOffset = 2893056; # file offset in my current system.
     fileSize = 20 * 1024; # 20 GiB
     resumeDevice = "/dev/mapper/crypted"; # crypted is the btrfs filesystem after decryption.
   };
 
+  storage.tmpfs = {
+    enable = true; # whether to mount /tmp on RAM
+    size = "40%"; # /tmp can take upto 40% of RAM.
+  };
+
   theme = {
-    # colors
     colors = {
+      # colors
       background = "08090d";
       foreground = "f2efe8";
       brightBackground = "30281d";

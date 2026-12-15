@@ -10,6 +10,9 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
 
+    # Include the options for the host.
+    ./options.nix
+
     # Modules
     ../../modules/audio.nix
     ../../modules/bluetooth.nix
