@@ -1,4 +1,6 @@
 # Settings
+{ config, ... }:
+
 {
   # PARTUUID of this system's windows boot partition.
   boot.windowsBootPartitionUUID = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";

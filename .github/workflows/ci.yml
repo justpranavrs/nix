@@ -1,0 +1,47 @@
+name: nix flake ci
+
+on:
+  # only run this action when pushing commits to main
+  push:
+    branches:
+      - main
+    paths-ignore: "**.md"
+
+  workflow_dispatch: # allow manually dispatching this workflow
+
+# If this same existing workflow is running, cancel it and run a new one, if a new one is requested.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  # only give read permissions to this github action
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-slim
+    steps:
+      # checks out the current commit in the repository
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        name: checkout git repository
+        with:
+          persist-credentials: false # remove the token after repository is cloned
+
+      # installs nix
+      - uses: cachix/install-nix@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        name: install nix
+        with:
+          install_url: https://nixos.org/nix/install
+          extra_nix_config: |
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            experimental-features = nix-command flakes
+
+      # validates the flake
+      - name: validate nix flake
+        run: nix flake check
+
+      # scans the repository for leaks
+      - name: gitleaks
+        run: nix run nixpkgs#gitleaks -- git -v .

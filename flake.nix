@@ -29,7 +29,7 @@
         };
     in
     {
-      # Formatter output for the Nix code.
+      # formatter for the nix code.
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
       # Declares all the NixOS Configurations.
@@ -37,7 +37,7 @@
         justprslegion = mkHost {
           hostname = "justprslegion";
           system = "x86_64-linux";
-          hostModules = [ users/justpranavrs.nix ];
+          hostModules = [ ./users/justpranavrs.nix ];
         };
       };
     };

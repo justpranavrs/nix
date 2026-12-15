@@ -1,5 +1,5 @@
 # Storage
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   # btrfs filesystems actually mounts subvolumes as metadata in the filesystem on disk.
