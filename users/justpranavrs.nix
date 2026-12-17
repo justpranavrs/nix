@@ -9,6 +9,8 @@
       "networkmanager" # view, modify and control networks
       "docker" # access to docker daemon
       "audio" # for realtime scheduling
+
+      "wireshark" # custom group for access to wireshark programs
     ];
     shell = pkgs.zsh; # default shell set to zsh
     packages = with pkgs; [
@@ -31,12 +33,15 @@
       fuzzel # app launcher
       stow # symlink manager
       fastfetch # about system
-
       quickshell # a toolkit for desktop utilities
 
       # clipboard
       wl-clipboard
       cliphist
+
+      # networking
+      traceroute # tracks the routes of packets over network
+      tcpdump # packet sniffer
 
       # Shell
       zsh

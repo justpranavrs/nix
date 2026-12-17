@@ -44,7 +44,7 @@ in
         description = "The Name of the LUKS device mapping";
       };
       tmpfs = {
-        enable = mkEnableOption "Whether to mount /tmp on RAM";
+        enable = mkEnableOption "mounting /tmp on RAM";
 
         size = mkOption {
           type = types.oneOf [
@@ -130,6 +130,10 @@ in
           description = "Bright Palette in the format of 8 colors (RRGGBB) separated by ';'";
         };
       };
+    };
+
+    wireshark = {
+      enable = mkEnableOption "wireshark";
     };
   };
 }

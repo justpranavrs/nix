@@ -23,7 +23,7 @@
     ../../modules/desktop.nix
     ../../modules/docker.nix
     ../../modules/locale.nix
-    ../../modules/network.nix
+    ../../modules/networking.nix
     ../../modules/nvidia.nix
     ../../modules/swap.nix
   ];

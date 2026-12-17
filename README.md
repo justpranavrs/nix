@@ -84,13 +84,14 @@
 - The default keyboard layout. `XKB` allows you to modify your keyboard layouts, even from completely different keyboard layouts other than `QWERTY` like `Dvorak`, `Colemak` and `3l`. But here, English(India) is enabled which activates the third level key on Right Alt and has the ₹, natively on (AltGr+4)
   `NOTE: AltGr is just Right Alt. It can be used to add more symbols and typography natively in keyboard as third level. Examples can be found in the dotfiles repository.`
 
-### network
+### networking
 
 - NetworkManager is enabled which uses `systemd-resolved` for DNS processing mode instead of its default built-in. The default option operates on a flat list with priority given to the first server, and does not have caching. `systemd-resolved` is a separate process and it handles DNS processing better.
 - NetworkManager assigns a stable MAC address for each WiFi Network. The MAC address for a WiFi network wouldn't change, but different networks will be given a different MAC address, furthermore during scanning, it always gives a random MAC address. WiFi Powersave is also enabled which reduces bandwidth, it enables the networkmanager to sleep longer and have longer durations of inactivity, but saving battery power.
 - Add `nftables` support rather than the default `iptables`, because it is a newer version and combines `iptables`, `ip6tables`, `arptables`, `ebtables`.
 - `systemd-resolved` has support for `DNSSEC` and `DNSOverTLS`. DNSSEC uses cryptographic signed DNS records which adds trust to the record further, but it is intentionally not set to strict because of old university networks. DNSOverTLS allows encrypted DNS requests, and is also left relaxed for the same reason stated above.
 - `FallbackDNS` has been set to `Cloudflare` and `Google`, which is preferred last after `DHCP`. `DHCP` is dynamic which asks the router for the DNS servers that it prefers. Here router is usually the DHCP server, but they can be separate as well. Just `DNS` option in `resolved.conf` gives parallel requests to both global nameservers and DHCP preferred servers, which is not ideal and setting global nameservers without either, prefers the global servers.
+- `Wireshark` creates a user group `wireshark` and gives `dumpcap` capabilities (usually `CAP_NET_RAW` and `CAP_NET_ADMIN`) to run it without `sudo`, so that specific user groups without `wheel` group can still have access to `wireshark` programs.
 
 ### nvidia
 

@@ -60,4 +60,17 @@ in
       FallbackDNS = lib.mkDefault DNSServers;
     };
   };
+
+  # wireshark-cli
+  programs.wireshark = {
+    enable = config.wireshark.enable;
+    package = pkgs.wireshark-cli; # wireshark-cli without the GUI
+    dumpcap.enable = lib.mkDefault true;
+  };
+
+  environment.systemPackages =
+    with pkgs;
+    lib.optionals config.wireshark.enable [
+      termshark # tui for wireshark
+    ];
 }

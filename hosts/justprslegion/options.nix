@@ -38,4 +38,8 @@
       brightPalette = "cac7c1;ff9c8d;99ddb5;f6dc8b;aac9f3;e4bbed;a2e1e5;fffdf8";
     };
   };
+
+  wireshark = {
+    enable = true; # enable wireshark
+  };
 }
