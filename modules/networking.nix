@@ -1,5 +1,11 @@
 # Network
-{ hostname, lib, ... }:
+{
+  hostname,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   DNSServers = [
