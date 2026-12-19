@@ -17,6 +17,9 @@
     videoAcceleration = true;
     modesetting.enable = true; # enable changing modes on display by kernel.
 
+    # nvidia-powerd to balance performance or gain improved performance
+    dynamicBoost.enable = lib.mkDefault true;
+
     # power management through systemd
     powerManagement = {
       enable = lib.mkDefault true;

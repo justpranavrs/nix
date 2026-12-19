@@ -97,6 +97,7 @@
 
 - It uses NVIDIA's stable package for the driver and uses a open source module.
 - `Modesetting` is enabled which allows the kernel to change display modes such as `resolution` and `refresh rate`. The kernel parameter, `nvidia_drm.modeset=1` must be set at boot to enable this.
+- DynamicBoost is enabled which uses `nvidia-powerd` to balance performance or give improved performance by managing the power between CPU and GPU.
 - PowerManagement is turned on through `systemd` and saving power on `PRIME Offload` is also enabled.
 - NVIDIA has `Optimus PRIME` which allows Hybrid GPUs to perform better. It has three modes:
   - `Offload`: This gives the lightweight tasks to the integrated iGPU and the heavy tasks to the separate dGPU which is run using `nvidia-offload`. This allows the usage of NVIDIA because usually iGPU has direct ports and is enabled by default.

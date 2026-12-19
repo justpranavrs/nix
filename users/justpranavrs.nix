@@ -35,6 +35,8 @@
       fastfetch # about system
       quickshell # a toolkit for desktop utilities
 
+      opencode # open source coding agent
+
       # clipboard
       wl-clipboard
       cliphist
@@ -87,6 +89,7 @@
       pnpm # pnpm
       prettierd # code formatter in daemon
       eslint_d # code linter in daemon
+      markdownlint-cli2 # code linter for markdown
 
       qt6.qtdeclarative # provides formatter and linter for qml
       qt6.qtlanguageserver # language server for qml
