@@ -11,6 +11,10 @@
     amdgpuBusId = "PCI:100:0:0";
   };
 
+  ollama = {
+    enable = true;
+  };
+
   # swap is used in disk space when RAM is running low
   swapfile = {
     filename = "/swap/swapfile"; # destination of the swapfile.

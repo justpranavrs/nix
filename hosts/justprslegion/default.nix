@@ -25,6 +25,7 @@
     ../../modules/locale.nix
     ../../modules/networking.nix
     ../../modules/nvidia.nix
+    ../../modules/ollama.nix
     ../../modules/swap.nix
   ];
 

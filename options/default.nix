@@ -38,6 +38,10 @@ in
       };
     };
 
+    ollama = {
+      enable = mkEnableOption "ollama";
+    };
+
     storage = {
       luksDevice = mkOption {
         type = types.str;
