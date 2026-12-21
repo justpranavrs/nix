@@ -34,7 +34,24 @@
 **Groups**: `wheel`, `networkmanager`, `docker` and `audio`.
 
 - It is a account for a human, so `isNormalUser` is set to true.
-- It has user specific required packages. `NixOS Home Manager` was not used to maintain the [`dotfiles`](https://github.com/justpranavrs/dotfiles) and reproduce it across other Linux Distributions without the NixOS Home Manager. It is maintained in a separate repository
+- `Nix Home Manager` is used for user-wide configurations.
+  - bat
+  - fastfetch
+  - git
+    - gh
+    - git
+    - lazygit
+  - docker
+    - lazydocker
+  - terminal
+    - kitty
+  - xkb
+  - yazi
+
+> Initially, it was not used to replicate it across other distros, but soon realisation hit that some variables were shared across them.
+> A hybrid approach is taken currently. Some of the configurations still remain as native dotfiles.
+
+- A separate [`dotfiles`](https://github.com/justpranavrs/dotfiles) repository is maintained. It is to reproduce configurations across other Linux Distributions without the NixOS Home Manager.
 
 ## Modules
 
@@ -105,6 +122,12 @@
   - `Reverse Sync`: This is the opposite of sync where the display is handled by iGPU.
 - The module uses `Offload` and mentions the correct bus numbers which is needed to enable `PRIME`.
 - `nvidia-container-toolkit` helps access containers on NVIDIA, which is needed for docker.
+
+### ollama
+
+- Ollama service is run by systemd under user `ollama` with the `ollama-cuda` package, so that NVIDIA GPUs can be utilized.
+- A custom `mkModel` function, takes in a base model, context window and number of output tokens to create a new model with the modified parameters on the base. It is run as a systemd Oneshot service, which exits as `active(exited)` state.
+- `Flash Attention` is turned on by default. `Number of Parallel` Requests is set to 1 and `KV Cache` is quantised.
 
 ### swap
 

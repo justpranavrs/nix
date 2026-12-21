@@ -1,0 +1,64 @@
+// $XDG_CONFIG_HOME/xkb/symbols/in-ext
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+  // English(India) automatically maps the Right Alt key to be AltGr, the third level switch.
+  // It also enables the default keymap "AltGr+4" to be the "₹" symbol.
+  include "in(eng)"
+
+  name[Group1] = "English(India) Extended";
+
+  // Navigation: (h, j, k, l)
+  key <AC06> {
+    type[Group1] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group1] = [h, H, Home]
+  }; // h
+  key <AC07> {
+    type[Group1] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group1] = [j, J, Next]
+  }; // j
+  key <AC08> {
+    type[Group1] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group1] = [k, K, Prior]
+  }; // k
+  key <AC09> {
+    type[Group1] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group1] = [l, L, End]
+  }; // l
+
+  // Typography
+  key <AE11> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [minus, underscore, endash]
+  }; // -
+
+  // Math
+  key <AE12> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [equal, plus, notequal]
+  }; // =
+  key <AE10> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [0, parenright, degree]
+  }; // 0
+  key <AB02> {
+    type[Group1] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group1] = [x, X, multiply]
+  }; // x
+  key <AB10> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [slash, question, division]
+  }; // /
+  key <TLDE> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [grave, asciitilde, approxeq]
+  }; // ~
+  key <AB08> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [comma, less, lessthanequal]
+  }; // ,
+  key <AB09> {
+    type[Group1] = "FOUR_LEVEL",
+    symbols[Group1] = [period, greater, greaterthanequal]
+  }; // .
+};
