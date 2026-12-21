@@ -2,7 +2,10 @@
 { pkgs, ... }:
 
 {
-  font = pkgs.nerd-fonts.annotationmono; # AnnotationM Nerd Font Mono
+  font = {
+    name = "AnnotationM Nerd Font Mono";
+    package = pkgs.nerd-fonts.annotationmono; # AnnotationM Nerd Font Mono
+  };
 
   palette = {
     # base colors
@@ -10,6 +13,7 @@
     foreground = "#f2efe8";
 
     # 16-color ANSI
+    color0 = "#b7b5b0";
     color1 = "#ff806f";
     color2 = "#79d09e";
     color3 = "#efcb69";

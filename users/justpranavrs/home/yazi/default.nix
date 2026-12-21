@@ -5,7 +5,7 @@
   programs.yazi = {
     # tui file manager
     enable = true;
-    enableZshIntegration = config.enableZshIntegration;
+    enableZshIntegration = home.shell.enableZshIntegration;
 
     # $XDG_CONFIG_HOME/yazi/yazi.toml
     settings = {

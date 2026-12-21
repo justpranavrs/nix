@@ -37,6 +37,8 @@
 - `Nix Home Manager` is used for user-wide configurations.
   - bat
   - fastfetch
+  - firefox
+  - fuzzel
   - git
     - gh
     - git
@@ -44,9 +46,11 @@
   - docker
     - lazydocker
   - terminal
+    - ghostty
     - kitty
   - xkb
   - yazi
+  - zsh
 
 > Initially, it was not used to replicate it across other distros, but soon realisation hit that some variables were shared across them.
 > A hybrid approach is taken currently. Some of the configurations still remain as native dotfiles.

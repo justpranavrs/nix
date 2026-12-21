@@ -11,9 +11,6 @@ in
 
       ../options.nix # custom options for each user
     ];
-
-    # options
-    config.user.terminal = pkgs.kitty;
   };
 
   users.users.${username} = {

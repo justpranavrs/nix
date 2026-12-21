@@ -2,7 +2,7 @@
 { config, lib, ... }:
 
 let
-  userPalette = config.user.theme.palette;
+  userTheme = config.user.theme;
 in
 {
   programs.kitty = {
@@ -10,11 +10,12 @@ in
     enable = (lib.getName config.user.terminal == "kitty");
 
     # Fonts
-    font = {
-      name = "AnnotationM Nerd Font Mono";
-      package = config.user.theme.font;
-      size = 12;
-    };
+    font = lib.mkMerge [
+      userTheme.font
+      {
+        size = 12;
+      }
+    ];
 
     # custom keybinds
     keybindings = {
@@ -24,14 +25,15 @@ in
       "alt+w" = "close_tab";
     };
 
+    # enable kitten diff as difftool for git.
     enableGitIntegration = true;
 
     # default shell integration mode is "no-rc";
-    shellIntegration.enableZshIntegration = config.user.enableZshIntegration;
+    shellIntegration.enableZshIntegration = home.shell.enableZshIntegration;
 
     # $XDG_CONFIG_HOME/kitty/kitty.conf
     settings = lib.mkMerge [
-      userPalette
+      userTheme.palette
       {
         # Fonts
         modify_font = "cell_height 120%";

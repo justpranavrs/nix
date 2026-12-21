@@ -17,26 +17,15 @@
     glib
     gnumake # make tools
 
-    firefox # browser
-    fuzzel # app launcher
     stow # symlink manager
     quickshell # a toolkit for desktop utilities
 
     opencode # open source coding agent
 
     # Shell
-    zsh
-    zoxide # a faster "cd" command
-    starship # prompt theming for zsh
-    eza # modern replacement for ls
     ripgrep # modern replacement for grep
-    fzf # fuzzy finder
     fd # alternative to find
     btop # monitor of resources
-    moor # pager
-
-    # Terminal
-    kitty # terminal emulator
 
     # Editor
     vim

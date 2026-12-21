@@ -7,7 +7,7 @@ in
 {
   programs.lazygit = {
     enable = true;
-    enableZshIntegration = config.enableZshIntegration; # adds the `lg` wrapper function
+    enableZshIntegration = home.shell.enableZshIntegration; # adds the `lg` wrapper function
 
     # $XDG_CONFIG_HOME/lazygit/config.yml
     settings = {
