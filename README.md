@@ -48,6 +48,7 @@
   - terminal
     - ghostty
     - kitty
+  - termshark
   - xkb
   - yazi
   - zsh

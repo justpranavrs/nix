@@ -29,7 +29,7 @@ in
     enableGitIntegration = true;
 
     # default shell integration mode is "no-rc";
-    shellIntegration.enableZshIntegration = home.shell.enableZshIntegration;
+    shellIntegration.enableZshIntegration = config.home.shell.enableZshIntegration;
 
     # $XDG_CONFIG_HOME/kitty/kitty.conf
     settings = lib.mkMerge [

@@ -58,6 +58,6 @@ in
       ];
     };
 
-    enableZshIntegration = home.shell.enableZshIntegration; # whether to enable zsh integration for ghostty
+    enableZshIntegration = config.home.shell.enableZshIntegration; # whether to enable zsh integration for ghostty
   };
 }

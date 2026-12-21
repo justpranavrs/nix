@@ -1,5 +1,5 @@
 # Zsh
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   imports = [
@@ -8,11 +8,18 @@
     ./zshenv.nix
   ];
 
-  xdg.enable = true; # sets XDG base directories.
+  xdg = {
+    enable = true; # sets XDG base directories.
+    configFile."starship" = {
+      # symlink starship.toml
+      source = ./starship.toml;
+      target = "starship/starship.toml";
+    };
+  };
 
   programs = {
     zsh = {
-      enable = true;
+      enable = (lib.getName config.user.shell == "zsh");
       autocd = true; # no cd required
 
       history = {
@@ -48,10 +55,11 @@
         [[ -f ${config.programs.zsh.dotDir}/secrets.zsh ]] && source "${config.programs.zsh.dotDir}/secrets.zsh"
       '';
     };
+
+    # prompt theming for zsh
     starship = {
-      # prompt theming for zsh
       enable = true;
-      configPath = ./startship.toml;
+      configPath = "${config.xdg.configHome}/${config.xdg.configFile."starship".target}";
     };
   };
 }

@@ -1,5 +1,10 @@
 # Home Manager
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -11,14 +16,16 @@
     ./docker # docker
     ./fuzzel # application launcher
     ./terminal # terminal emulator
+    ./termshark # wireshark tui
     ./xkb # keyboard configuration
     ./yazi # terminal file manager
+    ./zsh # shell
   ];
 
   programs.home-manager.enable = true; # install home-manager to $PATH
 
   # options
-  config.user = with pkgs; {
+  user = with pkgs; {
     editor = neovim;
     pager = moor;
     shell = osConfig.users.users.${config.home.username}.shell; # set the shell for user from system-wide config

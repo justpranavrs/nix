@@ -1,5 +1,5 @@
 # .zshenv
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   czsh = config.programs.zsh;
