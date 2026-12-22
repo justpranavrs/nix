@@ -18,9 +18,6 @@
     gnumake # make tools
 
     stow # symlink manager
-    quickshell # a toolkit for desktop utilities
-
-    opencode # open source coding agent
 
     # Shell
     ripgrep # modern replacement for grep

@@ -36,6 +36,8 @@
 - It is a account for a human, so `isNormalUser` is set to true.
 - `Nix Home Manager` is used for user-wide configurations.
   - bat
+  - docker
+    - lazydocker
   - fastfetch
   - firefox
   - fuzzel
@@ -43,8 +45,10 @@
     - gh
     - git
     - lazygit
-  - docker
-    - lazydocker
+  - neovim
+  - niri
+  - opencode
+  - quickshell
   - terminal
     - ghostty
     - kitty
@@ -133,6 +137,7 @@
 - Ollama service is run by systemd under user `ollama` with the `ollama-cuda` package, so that NVIDIA GPUs can be utilized.
 - A custom `mkModel` function, takes in a base model, context window and number of output tokens to create a new model with the modified parameters on the base. It is run as a systemd Oneshot service, which exits as `active(exited)` state.
 - `Flash Attention` is turned on by default. `Number of Parallel` Requests is set to 1 and `KV Cache` is quantised.
+- The custom models are loaded from `config.ollama.models` declared by the host.
 
 ### swap
 
