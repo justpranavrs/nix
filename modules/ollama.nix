@@ -60,7 +60,7 @@ in
     # default port to access ollama service is 11434.
     # default home directory for ollama user is /var/lib/ollama
 
-    loadModels = [ "qwen3.5:9b" ]; # download these models as soon as service starts
+    loadModels = lib.unique (map (model: model.base) config.ollama.models); # download these models as soon as service starts
     environmentVariables = {
       OLLAMA_FLASH_ATTENTION = lib.mkDefault "1"; # uses less memory for longer contexts
       OLLAMA_KV_CACHE_TYPE = lib.mkDefault "q8_0"; # quantisation precision of the kv cache
@@ -69,12 +69,5 @@ in
   };
 
   # initiate and install custom models with varying parameters
-  systemd.services = lib.mkMerge [
-    (mkModel {
-      name = "qwen3.5-32k";
-      base = "qwen3.5:9b";
-      ctx = 32768;
-      out = 8192;
-    })
-  ];
+  systemd.services = lib.mkIf config.ollama.enable (lib.mkMerge (map (mkModel) config.ollama.models));
 }

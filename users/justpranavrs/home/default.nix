@@ -17,6 +17,7 @@
     ./fuzzel # application launcher
     ./neovim # editor
     ./niri # window manager
+    ./opencode # ai coding agent
     ./terminal # terminal emulator
     ./termshark # wireshark tui
     ./xkb # keyboard configuration

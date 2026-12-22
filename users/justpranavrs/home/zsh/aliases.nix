@@ -22,7 +22,7 @@ in
 
     (mkIf cpgm.neovim.enable (
       let
-        nvim = getExe cpgm.neovim.package;
+        nvim = getExe cpgm.neovim.finalPackage;
       in
       {
         nv = nvim;

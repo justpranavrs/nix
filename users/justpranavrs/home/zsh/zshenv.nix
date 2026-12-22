@@ -2,22 +2,23 @@
 { config, lib, ... }:
 
 let
-  czsh = config.programs.zsh;
+  cpgm = config.programs;
+  czsh = cpgm.zsh;
   cxdg = config.xdg;
   cusr = config.user;
 in
 {
   programs.zsh = {
     # sets ZDOTDIR
-    dotDir = "${config.xdg.configHome}/zsh";
+    dotDir = "${cxdg.configHome}/zsh";
 
     sessionVariables = lib.mkMerge [
-      (lib.mkIf config.programs.kitty.enable {
+      (lib.mkIf cpgm.kitty.enable {
         KITTY_CONFIG_DIRECTORY = "${cxdg.configHome}/kitty";
       })
       {
         # Editors
-        EDITOR = lib.getExe cusr.editor;
+        EDITOR = lib.getExe (if cpgm.neovim.enable then cpgm.neovim.finalPackage else cusr.editor);
         VISUAL = czsh.sessionVariables.EDITOR;
 
         # Terminal

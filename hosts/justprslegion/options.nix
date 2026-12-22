@@ -13,6 +13,15 @@
 
   ollama = {
     enable = true;
+
+    models = [
+      {
+        name = "qwen3.5-default";
+        base = "qwen3.5:9b";
+        ctx = 32768;
+        out = 8192;
+      }
+    ];
   };
 
   # swap is used in disk space when RAM is running low
