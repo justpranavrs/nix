@@ -25,7 +25,7 @@ in
       selection-foreground = userPalette.selection_foreground;
 
       # palette "0=#b7b5b0" ... "15=#fffdf8"
-      palette = lib.genList (i: "${toString i}=${userPalette."color${toString i}"}") 16;
+      palette = builtins.genList (i: "${toString i}=${userPalette."color${toString i}"}") 16;
     };
 
     settings = {

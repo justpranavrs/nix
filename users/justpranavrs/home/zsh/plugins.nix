@@ -9,8 +9,8 @@
     # zsh-history-substring-search
     historySubstringSearch = {
       enable = true;
-      searchUpKey = "^[[A";
-      searchDownKey = "^[[B";
+      searchUpKey = "^[OA";
+      searchDownKey = "^[OB";
     };
 
     # fast-syntax-highlighting

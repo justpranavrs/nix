@@ -12,7 +12,7 @@
     package = config.user.editor;
 
     viAlias = true; # vi is aliased to nvim
-    vimAlias = true; # vim is alised to nvim
+    vimAlias = true; # vim is aliased to nvim
     vimdiffAlias = true; # vimDiff is aliased to "nvim -d"
 
     # plugins installed for neovim
