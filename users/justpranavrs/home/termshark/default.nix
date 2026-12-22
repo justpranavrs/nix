@@ -192,7 +192,7 @@ in
   xdg.configFile = {
     "termshark" = {
       source = termsharkTheme;
-      target = "termshark/default-truecolor.toml";
+      target = "termshark/themes/default-truecolor.toml";
     };
     "wireshark" = {
       source = ./colorfilters;

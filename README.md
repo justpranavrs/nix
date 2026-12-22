@@ -6,6 +6,33 @@
     <img src="https://img.shields.io/badge/NixOS-26.11-ffca72.svg?style=for-the-badge&logo=nixos&logoColor=ffca72&labelColor=08090d" alt="NixOS 26.11">
 </a>
 
+## Installation
+
+- To install and configure this repository. Start by cloning the repository.
+
+```bash
+git clone https://github.com/justpranavrs/nix.git
+```
+
+- Set the flake directory in `flake.root` in [flake.nix](./flake.nix).
+
+```nix
+# details about the nix flake.
+flake = {
+    root = "/home/justpranavrs/nix"; # modify the flake directory to the absolute path location in the system.
+
+};
+```
+
+> A host needs to import the necessary [modules](./modules) it requires.
+> The host would also need to set its [options](./options/default.nix).
+> The entrypoint file should be saved at `hosts/<hostname>/default.nix`.
+> The host should then be declared in `flake.nix`.
+
+> A user would need to set the [options](./users/options.nix) for the nix home manager.
+> The entrypoint for the home manager should be saved at `users/<username>/home/default.nix`.
+> The user should then be added in `flake.nix` as `hostModules` in the desired host.
+
 ## Hosts
 
 ### justprslegion (Legion 5 15AHP10)
@@ -147,3 +174,7 @@
 - The swapfile offset is found, which is required for hibernation (using the `filefrag` command).
 - Power management is enabled for `Suspend-to-RAM`. It is different from hibernation as the system is still on and consumes power whereas in hibernation, the system is turned completely off.
 - `Zswap` is enabled which is used to give the illusion of having more RAM, as older unused pages are compressed with zstd and kept in RAM. The Pool starts filling up once the Kernel decides to swap pages. Once the pool becomes full, until the pool reaches the threshold (90% as default) of capacity by draining its older pages, it starts accepting pages again. The difference between `Zram` and `Zswap` is, Zram puts the newer pages onto the disk if a swap device is connected to the RAM, keeping older pages compressed in memory, where Zswap follows the hierarchy and keeps the newer pages on disk compressed and older pages on the disk.
+
+```
+
+```

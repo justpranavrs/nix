@@ -2,6 +2,7 @@
 { config, lib, ... }:
 
 {
+  # $XDG_CONFIG_HOME/mcp/mcp.json
   programs.mcp = {
     enable = true;
 
