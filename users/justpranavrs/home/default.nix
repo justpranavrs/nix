@@ -16,6 +16,7 @@
     ./docker # docker
     ./fuzzel # application launcher
     ./neovim # editor
+    ./niri # window manager
     ./terminal # terminal emulator
     ./termshark # wireshark tui
     ./xkb # keyboard configuration
@@ -31,6 +32,7 @@
     pager = moor;
     shell = osConfig.users.users.${config.home.username}.shell; # set the shell for user from system-wide config
     terminal = kitty;
+    windowManager = niri;
   };
   home.shell.enableZshIntegration = config.programs.zsh.enable;
 

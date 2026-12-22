@@ -41,5 +41,11 @@ in
       default = import ./${config.home.username}/theme.nix { inherit pkgs; };
       description = "Theme for user packages and tools";
     };
+
+    windowManager = mkOption {
+      type = types.nullOr types.package;
+      default = null;
+      description = "Default Window Manager for the user";
+    };
   };
 }
