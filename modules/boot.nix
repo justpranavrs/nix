@@ -35,7 +35,7 @@
         enableEditor = lib.mkDefault true;
         maxGenerations = lib.mkDefault 16;
         additionalFiles = {
-          "limine/font.bin" = ../assets/font.F14; # Font: PHXEGA8
+          "limine/font.bin" = ../assets/font.F16; # Font: SCRWL---
         };
 
         # styling of the bootloader.
@@ -67,7 +67,7 @@
 
         extraConfig = ''
           term_font: boot():/limine/font.bin
-          term_font_size: 8x14
+          term_font_size: 8x16
         ''; # extra configuration not natively supported by Nix.
 
         extraEntries = ''
