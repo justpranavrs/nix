@@ -92,11 +92,19 @@
   # symlink to $XDG_CONFIG_HOME
   xdg.configFile = {
     "nvim-modules" = {
-      source = ./lua;
+      source =
+        if config.dotfiles.hotReload then
+          config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/neovim/lua"
+        else
+          ./lua;
       target = "nvim/lua";
     };
     "nvim-lsp" = {
-      source = ./lsp;
+      source =
+        if config.dotfiles.hotReload then
+          config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/neovim/lsp"
+        else
+          ./lsp;
       target = "nvim/lsp";
     };
   };

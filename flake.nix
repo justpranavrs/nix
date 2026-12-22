@@ -18,6 +18,11 @@
       ...
     }:
     let
+      # details about the nix flake.
+      flake = {
+        root = "/home/justpranavrs/nix"; # root directory where flake.nix resides in this system
+      };
+
       # Creates a New Host.
       mkHost =
         {
@@ -28,7 +33,7 @@
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit hostname home-manager;
+            inherit flake hostname home-manager;
           };
 
           modules = [

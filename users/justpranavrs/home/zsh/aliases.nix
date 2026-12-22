@@ -15,11 +15,13 @@ let
 in
 {
   programs.zsh.shellAliases = mkMerge [
+    # kitty
     (mkIf cpgm.kitty.enable {
       ssh = "kitten ssh";
       sshl = "TERM=xterm-256color ssh";
     })
 
+    # nvim
     (mkIf cpgm.neovim.enable (
       let
         nvim = getExe cpgm.neovim.finalPackage;
@@ -29,6 +31,7 @@ in
       }
     ))
 
+    # git
     (mkIf cpgm.git.enable (
       let
         git = getExe cpgm.git.package;
@@ -50,6 +53,7 @@ in
       }
     ))
 
+    # eza
     (mkIf cpgm.eza.enable (
       let
         eza = getExe cpgm.eza.package;
@@ -62,15 +66,18 @@ in
       }
     ))
 
+    # bat
     (mkIf cpgm.bat.enable {
       cat = getExe cpgm.bat.package;
     })
 
+    # fuzzel scripts
     (mkIf (fuzzelBinPath != null) {
       fuzzel-menu = "${fuzzelBinPath}/menu.zsh";
       fuzzel-session = "${fuzzelBinPath}/session.zsh";
     })
 
+    # docker
     (mkIf docker.enable (
       let
         d = getExe docker.package;
@@ -87,5 +94,9 @@ in
         dcd = "${d} compose down";
       }
     ))
+
+    {
+      nixos-rebuild = "sudo nixos-rebuild";
+    }
   ];
 }

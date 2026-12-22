@@ -72,6 +72,12 @@
         no-linenumbers = config.programs.bat.enable; # hides moor linenumbers because of "bat" linenumbers too
       };
     };
+
+    nix-index = {
+      enable = true;
+      enableZshIntegration = true;
+    }; # a file database for nixpkgs.
+
     zoxide.enable = true; # a faster "cd" command
   };
 }

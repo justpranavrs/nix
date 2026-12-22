@@ -28,6 +28,7 @@
   programs.home-manager.enable = true; # install home-manager to $PATH
 
   # options
+  dotfiles.hotReload = true; # reload the dotfiles with out of store symlinks.
   user = with pkgs; {
     editor = neovim-unwrapped; # neovim-unwrapped is needed for lua attribute.
     pager = moor;

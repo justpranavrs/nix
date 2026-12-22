@@ -50,15 +50,25 @@
   };
 
   nixpkgs.config.allowUnfree = true; # allow installation of proprietary software.
-  programs.nix-index = {
-    enable = true;
-    enableZshIntegration = true;
-  }; # a file database for nixpkgs.
+
+  # sudo extra rules to be in `sudoers` file.
+  security.sudo.extraRules = [
+    {
+      users = [ "justpranavrs" ]; # which users this rule applies to.
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/nixos-rebuild"; # the command
+          options = [ "NOPASSWD" ]; # passwordless execution
+        }
+      ];
+    }
+  ];
 
   # Shell
   programs.zsh = {
     enable = true;
     enableCompletion = false; # taken care by users.
+    # this disable compinit too.
   };
 
   # Packages installed in system profile.
