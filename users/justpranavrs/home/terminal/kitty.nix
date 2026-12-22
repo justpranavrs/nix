@@ -8,6 +8,7 @@ in
   programs.kitty = {
     # enable kitty if terminal is set to kitty package.
     enable = (lib.getName config.user.terminal == "kitty");
+    package = config.user.terminal;
 
     # Fonts
     font = lib.mkMerge [

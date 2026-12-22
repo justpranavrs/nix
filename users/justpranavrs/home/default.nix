@@ -15,6 +15,7 @@
     ./git # git
     ./docker # docker
     ./fuzzel # application launcher
+    ./neovim # editor
     ./terminal # terminal emulator
     ./termshark # wireshark tui
     ./xkb # keyboard configuration
@@ -26,7 +27,7 @@
 
   # options
   user = with pkgs; {
-    editor = neovim;
+    editor = neovim-unwrapped; # neovim-unwrapped is needed for lua attribute.
     pager = moor;
     shell = osConfig.users.users.${config.home.username}.shell; # set the shell for user from system-wide config
     terminal = kitty;

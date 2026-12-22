@@ -20,11 +20,14 @@ in
       sshl = "TERM=xterm-256color ssh";
     })
 
-    (mkIf cpgm.neovim.enable {
-      nv = "nvim";
-      vi = "nvim";
-      vim = "nvim";
-    })
+    (mkIf cpgm.neovim.enable (
+      let
+        nvim = getExe cpgm.neovim.package;
+      in
+      {
+        nv = nvim;
+      }
+    ))
 
     (mkIf cpgm.git.enable (
       let

@@ -9,6 +9,7 @@ in
   programs.ghostty = {
     # enable if terminal is set to ghostty package.
     enable = (lib.getName config.user.terminal == "ghostty");
+    package = config.user.terminal;
 
     # custom theme
     themes.justghostty = {

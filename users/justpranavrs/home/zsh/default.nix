@@ -20,6 +20,7 @@
   programs = {
     zsh = {
       enable = (lib.getName config.user.shell == "zsh");
+      package = config.user.shell;
       autocd = true; # no cd required
 
       history = {
