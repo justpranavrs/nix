@@ -7,11 +7,6 @@
     wl-clipboard
     cliphist
 
-    # networking
-    traceroute # tracks the routes of packets over network
-    tcpdump # packet sniffer
-    bind.dnsutils # client side DNS utilities
-
     # other utilities
     gcc
     glib

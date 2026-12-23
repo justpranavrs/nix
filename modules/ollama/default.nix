@@ -7,6 +7,8 @@
 }:
 
 let
+  colm = config.ollama;
+
   # create a new model on base with varying context window and output tokens
   mkModel =
     {
@@ -52,15 +54,17 @@ let
     };
 in
 {
+  imports = [ ./options.nix ];
+
   services.ollama = {
-    enable = config.ollama.enable;
+    enable = colm.enable;
     package = pkgs.ollama-cuda; # ollama package supported by modern NVIDIA GPUs
     user = "ollama"; # the user under which the systemd service will run.
 
     # default port to access ollama service is 11434.
     # default home directory for ollama user is /var/lib/ollama
 
-    loadModels = lib.unique (map (model: model.base) config.ollama.models); # download these models as soon as service starts
+    loadModels = lib.unique (map (model: model.base) colm.models); # download these models as soon as service starts
     environmentVariables = {
       OLLAMA_FLASH_ATTENTION = lib.mkDefault "1"; # uses less memory for longer contexts
       OLLAMA_KV_CACHE_TYPE = lib.mkDefault "q8_0"; # quantisation precision of the kv cache
@@ -69,5 +73,5 @@ in
   };
 
   # initiate and install custom models with varying parameters
-  systemd.services = lib.mkIf config.ollama.enable (lib.mkMerge (map (mkModel) config.ollama.models));
+  systemd.services = lib.mkIf colm.enable (lib.mkMerge (map (mkModel) colm.models));
 }

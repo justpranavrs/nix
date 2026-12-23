@@ -5,6 +5,22 @@
   # PARTUUID of this system's windows boot partition.
   boot.windowsBootPartitionUUID = "4f5cc7a5-e823-4621-80d9-848f77b21ec6";
 
+  network = {
+    members = [ "justpranavrs" ];
+    utils = {
+      enable = true; # whether to enable network utilities
+
+      packages = {
+        tcpdump = { }; # packet sniffer
+        traceroute = { }; # track the route taken through the network
+      };
+
+      wireshark = {
+        enable = true; # enable wireshark
+      };
+    };
+  };
+
   # Retrieve the bus ids using "lshw"
   nvidia = {
     nvidiaBusId = "PCI:1:0:0";
@@ -50,9 +66,5 @@
       palette = "b7b5b0;ff806f;79d09e;efcb69;8bb4ed;d5a2e5;80d3da;f2efe8";
       brightPalette = "cac7c1;ff9c8d;99ddb5;f6dc8b;aac9f3;e4bbed;a2e1e5;fffdf8";
     };
-  };
-
-  wireshark = {
-    enable = true; # enable wireshark
   };
 }

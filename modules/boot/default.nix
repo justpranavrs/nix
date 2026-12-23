@@ -2,6 +2,8 @@
 { config, lib, ... }:
 
 {
+  imports = [ ./options.nix ];
+
   boot = {
     tmp = {
       cleanOnBoot = true; # clean /tmp on boot.
@@ -35,7 +37,7 @@
         enableEditor = lib.mkDefault true;
         maxGenerations = lib.mkDefault 16;
         additionalFiles = {
-          "limine/font.bin" = ../assets/font.F16; # Font: SCRWL---
+          "limine/font.bin" = ../../assets/font.F16; # Font: SCRWL---
         };
 
         # styling of the bootloader.

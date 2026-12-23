@@ -7,6 +7,8 @@
 }:
 
 {
+  imports = [ ./options.nix ];
+
   hardware.graphics.enable = true; # enable graphics driver.
   hardware.nvidia = {
     package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable; # stable package to use

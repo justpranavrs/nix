@@ -2,6 +2,8 @@
 { config, lib, ... }:
 
 {
+  imports = [ ./options.nix ];
+
   swapDevices = [
     {
       device = config.swapfile.filename; # /swap is a btrfs subvolume
