@@ -13,7 +13,7 @@
     foreground = "#f2efe8";
 
     # 16-color ANSI
-    color0 = "#b7b5b0";
+    color0 = "#0f1118";
     color1 = "#ff806f";
     color2 = "#79d09e";
     color3 = "#efcb69";
