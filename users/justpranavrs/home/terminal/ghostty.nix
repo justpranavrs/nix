@@ -55,7 +55,7 @@ in
         "alt+t=new_tab"
         "alt+n=next_tab"
         "alt+p=previous_tab"
-        "alt+w=close_tab"
+        "alt+q=close_tab"
       ];
     };
 

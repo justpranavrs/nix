@@ -1,5 +1,5 @@
 # Settings
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   # PARTUUID of this system's windows boot partition.
@@ -10,9 +10,17 @@
     utils = {
       enable = true; # whether to enable network utilities
 
-      packages = {
-        tcpdump = { }; # packet sniffer
-        traceroute = { }; # track the route taken through the network
+      packages = with pkgs; [
+        libpcap # packet capture library
+        bind.dnsutils # client side DNS utilities
+        traceroute # track the route taken through the network
+      ];
+
+      systemPackages = {
+        tcpdump = {
+          # packet sniffer
+          capabilities = [ "cap_net_raw" ];
+        };
       };
 
       wireshark = {
@@ -23,6 +31,10 @@
 
   # Retrieve the bus ids using "lshw"
   nvidia = {
+    enableDynamicBoost = true; # enable nvidia-powerd
+    enableFinegrainedPowerManagement = true; # enable power management for PRIME offload
+
+    # bus ids to configure PRIME
     nvidiaBusId = "PCI:1:0:0";
     amdgpuBusId = "PCI:100:0:0";
   };

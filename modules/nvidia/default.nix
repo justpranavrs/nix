@@ -6,26 +6,28 @@
   ...
 }:
 
+let
+  cvrt = config.virtualisation;
+in
 {
   imports = [ ./options.nix ];
 
   hardware.graphics.enable = true; # enable graphics driver.
   hardware.nvidia = {
-    package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable; # stable package to use
+    package = config.nvidia.package;
 
-    nvidiaSettings = lib.mkDefault true; # install nvidia-settings and it uses GTK.
     # enable open source kernel module. this also enables GPU System Processor on the card.
-    open = lib.mkDefault true;
+    open = true;
     videoAcceleration = true;
     modesetting.enable = true; # enable changing modes on display by kernel.
 
     # nvidia-powerd to balance performance or gain improved performance
-    dynamicBoost.enable = lib.mkDefault true;
+    dynamicBoost.enable = config.nvidia.enableDynamicBoost;
 
     # power management through systemd
     powerManagement = {
-      enable = lib.mkDefault true;
-      finegrained = lib.mkDefault true; # experimental power management of PRIME offload
+      enable = true;
+      finegrained = config.nvidia.enableFinegrainedPowerManagement; # experimental power management of PRIME offload
     };
 
     # PRIME: hybrid graphics
@@ -41,7 +43,12 @@
       };
     };
   };
-  hardware.nvidia-container-toolkit.enable = lib.mkDefault true; # used for virtualisation (docker)
+
+  # Provides CDI support, for most setups, only declaring these three will suffice.
+  # Will have to add more services as I begin using them.
+  hardware.nvidia-container-toolkit.enable =
+    cvrt.containerd.enable or cvrt.docker.enable or cvrt.podman.enable; # used for virtualisation (docker)
+
   services.xserver.videoDrivers = [
     "modesetting" # modesetting is done by kernel parameter set at boot "nvidia_drm.modeset=1"
     "nvidia"

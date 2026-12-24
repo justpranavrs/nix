@@ -5,7 +5,7 @@
   # Niri, wayland compositor
   programs.niri = {
     enable = true;
-    useNautilus = lib.mkDefault false; # disable Nautilus as file-chooser for xdg-desktop-portal-gnome
+    useNautilus = false; # disable Nautilus as file-chooser for xdg-desktop-portal-gnome
   };
 
   fonts = {

@@ -34,7 +34,6 @@
       # Limine
       limine = {
         enable = true;
-        enableEditor = lib.mkDefault true;
         maxGenerations = lib.mkDefault 16;
         additionalFiles = {
           "limine/font.bin" = ../../assets/font.F16; # Font: SCRWL---

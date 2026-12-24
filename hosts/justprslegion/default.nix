@@ -17,6 +17,7 @@
     ./storage.nix
 
     # Modules
+    ../../modules/bluetooth
     ../../modules/boot
     ../../modules/network
     ../../modules/nvidia
@@ -24,7 +25,6 @@
     ../../modules/swap
 
     ../../modules/audio.nix
-    ../../modules/bluetooth.nix
     ../../modules/desktop.nix
     ../../modules/docker.nix
     ../../modules/locale.nix

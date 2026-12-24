@@ -1,5 +1,5 @@
 # NVIDIA Options
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
   inherit (lib) mkOption mkEnableOption types;
@@ -8,6 +8,15 @@ let
 in
 {
   options.nvidia = {
+    enableDynamicBoost = mkEnableOption "nvidia-powerd";
+    enableFinegrainedPowerManagement = mkEnableOption "power management for PRIME offload";
+
+    package = mkOption {
+      type = types.package;
+      default = config.boot.kernelPackages.nvidiaPackages.stable; # stable package to use
+      description = "The NVIDIA driver package to use";
+    };
+
     nvidiaBusId = mkOption {
       type = busIDType;
       default = "";

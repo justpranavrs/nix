@@ -12,7 +12,7 @@
       enable = true; # ALSA is the kernel level sound layer
       support32Bit = true;
     };
-    pulse.enable = lib.mkDefault true; # backward compatibility with PulseAudio
+    pulse.enable = true; # backward compatibility with PulseAudio
 
     wireplumber = {
       # session manager for pipewire.

@@ -24,5 +24,5 @@
   boot.resumeDevice = config.swapfile.resumeDevice;
   boot.kernelParams = [ "resume_offset=${toString config.swapfile.fileOffset}" ];
 
-  powerManagement.enable = lib.mkDefault true; # support for suspend-to-RAM.
+  powerManagement.enable = true; # support for suspend-to-RAM.
 }

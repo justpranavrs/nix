@@ -4,6 +4,15 @@
 let
   inherit (lib) types mkOption mkEnableOption;
 
+  # list of network capabilities to be granted to a system package
+  networkCaps = types.enum [
+    "cap_net_raw" # use RAW and PACKET sockets and bind to any socket for proxying
+    "cap_net_admin" # configure interfaces, nftables, routing tables, promiscuous modes
+    "cap_net_bind_service" # bind a socket to internet domain privileged ports
+    "cap_bpf" # employ privileged BPF operations
+    "cap_audit_read" # allow reading the audit log via multilink netlink socket
+  ];
+
   networkPackageType = types.submodule (
     {
       name,
@@ -27,8 +36,8 @@ let
         };
 
         capabilities = mkOption {
-          type = types.str;
-          default = "cap_net_raw,cap_net_admin+eip";
+          type = types.listOf networkCaps;
+          default = [ ];
           description = "File capabilities granted to the wrapper.";
         };
       };
@@ -55,10 +64,17 @@ in
 
     utils = {
       enable = mkEnableOption "network utilities";
+
       packages = mkOption {
+        type = types.listOf types.package;
+        default = [ ];
+        description = "List of network packages installed without granting any extra capabilities";
+      };
+
+      systemPackages = mkOption {
         type = types.attrsOf networkPackageType;
         default = { };
-        description = "List of packages to be installed and given network capabilities";
+        description = "Packages to be installed and given extra network capabilities";
       };
 
       wireshark = {

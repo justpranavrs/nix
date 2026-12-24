@@ -1,7 +1,14 @@
 # Bluetooth
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
+  imports = [ ./options.nix ];
+
   # Enable bluetooth
   hardware.bluetooth = {
     enable = true;
@@ -9,7 +16,8 @@
     settings = {
       General = {
         # enables DBus experimental interfaces.
-        Experimental = lib.mkDefault true; # shows battery charges of connected devices on older supported adapters and enables Bluetooth LE audio.
+        # shows battery charges of connected devices on older supported adapters and enables Bluetooth LE audio.
+        Experimental = config.bluetooth.enableExperimental;
       };
     };
   };

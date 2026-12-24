@@ -12,7 +12,7 @@
     # deduplicates identical files in nix-store which reduces disk usage.
     optimise = {
       # uses a systemd timer to run it automatically every week
-      automatic = lib.mkDefault true;
+      automatic = true;
       dates = "weekly";
     };
 

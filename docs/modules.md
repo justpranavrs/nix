@@ -57,6 +57,7 @@
 ### network.utils
 
 - Creates a unix group `network`, whose members have access to `config.network.utils.packages` and `wireshark`. These users also get the unix group `wireshark`.
+- Optionally add packages with extra network capabilities with `config.network.utils.systemPackages`.
 - `Wireshark` creates a user group `wireshark` and gives `dumpcap` capabilities (usually `CAP_NET_RAW` and `CAP_NET_ADMIN`) to run it without `sudo`, so that specific user groups without `wheel` group can still have access to `wireshark` programs.
 
 ## nvidia

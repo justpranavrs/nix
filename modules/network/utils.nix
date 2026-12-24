@@ -16,7 +16,8 @@ let
   mkNetPkgs = packages: {
     # assign package capabilities
     security.wrappers = lib.mapAttrs (name: pkg: {
-      inherit (pkg) source capabilities;
+      inherit (pkg) source;
+      capabilities = "${lib.concatStringsSep "," pkg.capabilities}+ep";
 
       owner = "root";
       group = networkGroup;
@@ -33,10 +34,7 @@ in
       {
         users.groups.${networkGroup}.members = cntw.members; # add members to the new network group
 
-        environment.systemPackages = with pkgs; [
-          libpcap # packet capture library
-          bind.dnsutils # client side DNS utilities
-        ];
+        environment.systemPackages = cutl.packages;
       }
       (lib.mkIf cutl.wireshark.enable {
         # wireshark-cli
@@ -53,7 +51,7 @@ in
             termshark # tui for wireshark
           ];
       })
-      (mkNetPkgs cutl.packages)
+      (mkNetPkgs cutl.systemPackages)
     ]
   );
 }

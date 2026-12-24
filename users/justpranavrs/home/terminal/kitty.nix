@@ -23,7 +23,7 @@ in
       "alt+t" = "new_tab_with_cwd";
       "alt+n" = "next_tab";
       "alt+p" = "previous_tab";
-      "alt+w" = "close_tab";
+      "alt+q" = "close_tab";
     };
 
     # enable kitten diff as difftool for git.

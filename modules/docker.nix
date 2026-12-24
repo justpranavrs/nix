@@ -16,7 +16,7 @@
     # set up autoPrune to save disk space with untagged images
     autoPrune = {
       enable = true;
-      dates = lib.mkDefault "weekly"; # systemd timer runs weekly
+      dates = "weekly"; # systemd timer runs weekly
       flags = [
         "--all"
         "--filter"
@@ -43,7 +43,7 @@
             }
           ];
         };
-        features.cdi = lib.mkDefault true; # cdi is a specification to standardize how devices are exposed to containers.
+        features.cdi = config.hardware.graphics.enable; # cdi is a specification to standardize how devices are exposed to containers.
       }
 
       # Docker 29.0.0 added experimental support for "nftables" as firewall-backend. So if the option is enabled in networking,
